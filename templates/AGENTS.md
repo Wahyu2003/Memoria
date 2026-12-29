@@ -1,15 +1,15 @@
 # AGENTS.md
 
-Cara AI beroperasi di workspace ini.
+How the AI operates in this workspace.
 
-## Peta konsep
-- Tujuan: konsistensi ingatan, bukan hemat konteks. Bila ragu, baca lebih.
-- Sebelum menjawab status/aturan/keputusan/riwayat, query peta dulu:
-  `python3 map.py query "<topik + aspek>"`.
-- Presedensi KANONIK > DETAIL > GOAL > DOK-PROYEK; terbaru menang;
-  jangan campur angka beda tanggal.
-- Buka sumber asli sebelum mengedit/memutuskan/mengklaim.
-- Query kosong bukan bukti tidak ada.
-- Jangan sebut tanggal kejadian dari ingatan saja; cek catatan bertanggal.
-- Koreksi = entri baru bertanggal yang menyebut yang digantikannya.
-- Perbaiki sumber yang basi/bertentangan saat ditemukan.
+## Memoria map
+- Goal: consistent memory, not saving context. When in doubt, read more.
+- Before answering about status, rules, decisions, or history, query
+  the map first: `python3 map.py query "<topic + aspect>"`.
+- Precedence CANONICAL > DETAIL > GOAL > PROJECT-DOC; newest wins;
+  never blend figures from different dates.
+- Open the original source before editing, deciding, or claiming.
+- An empty query is not proof of absence.
+- Never state an event date from memory alone; check dated records.
+- A correction is a new dated entry naming what it replaces.
+- Fix stale or conflicting sources when found.

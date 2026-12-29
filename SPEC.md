@@ -1,72 +1,73 @@
-# Spesifikasi Metode Peta Konsep
+# Memoria Method Specification
 
-## 1. Struktur file
+## 1. File structure
 
 ```
-~/MEMORY.md            KANONIK: fakta inti, aturan, keputusan pengguna
-~/AGENTS.md            KANONIK: cara AI beroperasi, pelajaran kerja
-~/memory/topics/*.md   DETAIL: satu file per topik besar
-~/memory/YYYY-MM-DD.md harian: catatan bertanggal per hari
-~/workspace/goals/*/GOAL.md  GOAL: catatan proyek berjalan
-dokumen proyek         DOK-PROYEK
+~/MEMORY.md            CANONICAL: core facts, rules, user decisions
+~/AGENTS.md            CANONICAL: how the AI operates, work lessons
+~/memory/topics/*.md   DETAIL: one file per major topic
+~/memory/YYYY-MM-DD.md daily: dated notes per day
+~/workspace/goals/*/GOAL.md  GOAL: running project notes
+project documents      PROJECT-DOC
 ```
 
-MEMORY.md dijaga ringkas: hanya yang harus selalu terbaca. Detailnya
-hidup di file topik dan ditunjuk dari MEMORY.md.
+MEMORY.md stays compact: only what must always be read. Details live
+in topic files and are pointed to from MEMORY.md.
 
-## 2. Format catatan
+## 2. Note format
 
-Setiap fakta yang bisa berubah ditulis dengan tanggal dan, bila perlu,
-sumbernya:
+Every fact that can change is written with a date and, when needed,
+its source:
 
-- `Saldo X 1.250 pada 2026-12-29 21:14 WIB.`
-- `Pengguna memutuskan berhenti pada 2026-12-29: "skip aja".`
-- Koreksi: `Koreksi 2026-12-30: angka kemarin salah baca; yang benar
-  1.518 ≈ $1,11, bukan $46,07. Menggantikan catatan 2026-12-29.`
+- `Balance X 1,250 on 2026-12-29 21:14 local time.`
+- `The user decided to stop on 2026-12-29: "skip it".`
+- Correction: `Correction 2026-12-30: yesterday's figure was misread;
+  the correct value is 1,518 ≈ $1.11, not $46.07. Replaces the
+  2026-12-29 note.`
 
-Kutipan persis kata pengguna disimpan untuk keputusan penting, karena
-parafrase menggeser makna.
+The user's exact words are kept for important decisions, because
+paraphrasing shifts meaning.
 
-## 3. Presedensi
+## 3. Precedence
 
-KANONIK > DETAIL > GOAL > DOK-PROYEK. Di tingkat yang sama, entri
-bertanggal paling baru menang. Bila dua sumber bertentangan, yang kalah
-diperbaiki saat itu juga supaya arsip yang salah tidak menang lagi
-nanti.
+CANONICAL > DETAIL > GOAL > PROJECT-DOC. Within a tier, the newest
+dated entry wins. When two sources conflict, the losing one is fixed
+immediately so the wrong archive cannot win again later.
 
-## 4. Siklus kerja AI
+## 4. The AI work cycle
 
-Sebelum menjawab soal status, aturan, keputusan, atau riwayat:
+Before answering about status, rules, decisions, or history:
 
-1. Query peta: `python3 map.py query "<topik + aspek>"`.
-2. Baca bukti berlabel presedensi dan tanggalnya; perhatikan peringatan
-   konflik.
-3. Buka file asli sebelum mengedit, memutuskan, atau mengklaim.
-4. Bila query kosong, cari dengan grep/pencarian biasa. Kosong bukan
-   bukti tidak ada.
-5. Setelah belajar hal baru yang tahan lama, tulis ke tingkat yang
-   tepat sebelum membalas pengguna. Koreksi mengikuti semua tempat
-   yang terdampak.
+1. Query the map: `python3 map.py query "<topic + aspect>"`.
+2. Read the precedence-labelled, dated evidence; heed conflict
+   warnings.
+3. Open the original file before editing, deciding, or claiming.
+4. If the query is empty, search with grep or ordinary search. Empty
+   is not proof of absence.
+5. After learning something durable, write it to the right tier before
+   replying to the user. Corrections follow through every affected
+   place.
 
-## 5. Snapshot riwayat
+## 5. History snapshots
 
-Secara berkala (mis. harian) simpan snapshot isi file memori beserta
-diff-nya, seperti riwayat Git. Riwayat hanya sebaik tanggal yang
-ditulis di dalamnya; karena itu koreksi selalu entri baru bertanggal,
-tidak pernah mengubah tanggal kejadian secara diam-diam.
+Periodically (for example daily), snapshot the memory files with their
+diffs, like Git history. History is only as good as the dates written
+into it; that is why a correction is always a new dated entry, never a
+silent rewrite of an event date.
 
-Catatan jujur: riwayat sebelum sistem ini dipasang adalah rekonstruksi,
-dan harus disebut sebagai rekonstruksi, bukan fakta.
+Honest note: history from before this system was installed is a
+reconstruction, and must be called a reconstruction, not fact.
 
-## 6. Yang tidak boleh masuk
+## 6. What must never enter
 
-- Kata sandi, seed phrase, private key, token, kode verifikasi.
-- Data pribadi orang lain yang tidak perlu untuk pekerjaan.
-- Klaim tanpa tanggal untuk hal yang bisa berubah.
-- Progres rutin dan log alat; itu milik file kerja proyek, bukan memori.
+- Passwords, seed phrases, private keys, tokens, verification codes.
+- Other people's personal data that the work does not need.
+- Undated claims about things that can change.
+- Routine progress and tool logs; those belong in project work files,
+  not memory.
 
-## 7. Ukuran keberhasilan
+## 7. Measure of success
 
-Pengguna tidak perlu mengulang hal yang sama, tidak perlu mengoreksi
-kesalahan yang sama dua kali, dan setiap jawaban soal masa lalu bisa
-ditunjuk buktinya: file apa, baris berapa, tanggal berapa.
+The user never has to repeat the same thing, never has to correct the
+same mistake twice, and every answer about the past can point to its
+evidence: which file, which line, which date.

@@ -1,18 +1,17 @@
 # MEMORY.md
 
-<!-- Kanonik. Ringkas saja; detail di memory/topics/. Setiap fakta yang
-     bisa berubah wajib bertanggal. -->
+<!-- Canonical. Keep it compact; details live in memory/topics/.
+     Every fact that can change must be dated. -->
 
-## Siapa dan bagaimana
-- Bahasa dan gaya komunikasi pengguna.
-- Aturan kerja yang tidak boleh dilanggar, dengan tanggal ditetapkannya.
+## Who and how
+- The user's language and communication style.
+- Working rules that must not be broken, with the date each was set.
 
-## Keputusan yang masih berlaku
-- Keputusan + tanggal + kutipan persis bila penting.
+## Decisions still in force
+- Decision + date + exact quote when it matters.
 
-## Yang sudah ditutup
-- Hal yang dihentikan pengguna + tanggal. Jangan dibuka lagi tanpa
-  permintaan pengguna.
+## Closed topics
+- Things the user stopped + date. Do not reopen without the user asking.
 
-## File detail
-- `~/memory/topics/contoh.md` — isi topiknya.
+## Detail files
+- `~/memory/topics/example.md` — what the topic covers.

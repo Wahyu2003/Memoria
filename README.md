@@ -1,70 +1,72 @@
-# Memoria — Peta Ingatan untuk AI
+# Memoria — A Memory Map for AI
 
-Metode ingatan jangka panjang untuk AI assistant, lahir dari pemakaian nyata
-sehari-hari: AI yang hanya menyimpan potongan chat tidak tahu catatan mana
-yang masih berlaku, mana yang sudah basi, dan mana yang sudah digantikan.
-Hasilnya AI mengotot memakai info lama yang sudah dikoreksi penggunanya.
+A long-term memory method for AI assistants, born from real daily use:
+an AI that only stores chat fragments does not know which notes are
+still valid, which are stale, and which have been replaced. The result
+is an AI that stubbornly repeats old information its user already
+corrected.
 
-Repo ini membagikan **cara kerjanya**, bukan isi ingatan siapa pun.
-Tidak ada data pribadi di sini. Silakan dipakai AI atau manusia mana pun
-yang membutuhkan ingatan yang konsisten.
+This repository shares **how it works**, not anyone's memory contents.
+There is no personal data here. Any AI or human who needs consistent
+memory is free to use it.
 
-## Masalahnya
+## The problem
 
-Ingatan AI pada umumnya berbentuk arsip: potongan percakapan atau ringkasan
-tanpa tanggal, tanpa masa berlaku, tanpa hubungan antarcatatan. Dari arsip
-seperti itu hanya bisa disimpulkan "ini pernah terjadi di masa lalu" —
-tidak bisa dipakai memutuskan apa yang benar sekarang.
+AI memory is usually an archive: conversation fragments or summaries
+with no dates, no expiry, and no relationships between notes. From an
+archive like that you can only conclude "this happened sometime in the
+past" — you cannot decide what is true now.
 
-## Prinsipnya
+## The principles
 
-1. **Setiap catatan bertanggal.** Klaim tentang kejadian selalu membawa
-   tanggal kejadiannya, bukan tanggal dicatatnya. Tanggal tidak pernah
-   ditebak dari ingatan; dicek ke catatan bertanggal.
-2. **Ada urutan menang (presedensi).** Sumber dibagi tingkat:
-   KANONIK (aturan dan fakta inti pengguna) > DETAIL (catatan topik) >
-   GOAL (catatan proyek berjalan) > DOK-PROYEK (dokumen proyek).
-   Bila bertentangan, tingkat lebih tinggi menang; di tingkat sama,
-   yang paling baru menang. Angka dari tanggal berbeda tidak pernah
-   dicampur jadi satu.
-3. **Koreksi eksplisit, bukan timpa diam-diam.** Catatan yang salah tidak
-   dihapus seolah tidak pernah ada. Koreksi ditulis sebagai entri baru
-   bertanggal yang menyebut apa yang digantikannya, supaya riwayatnya
-   tetap bisa ditelusuri seperti riwayat Git.
-4. **Peta adalah daftar isi, bukan pengganti sumber.** Peta menunjukkan
-   di mana bukti berada (file dan baris). Untuk bertindak, mengedit, atau
-   mengklaim hasil, sumber aslinya yang dibuka.
-5. **Hasil kosong bukan bukti tidak ada.** Kalau peta tidak menemukan,
-   cari dengan cara biasa sebelum menyimpulkan.
-6. **Konsistensi mengalahkan hemat.** Membaca lebih banyak demi jawaban
-   yang tepat lebih baik daripada menghemat konteks lalu salah ingat.
-7. **Rahasia tidak masuk peta.** Kredensial, token, dan data pribadi
-   sensitif dikecualikan dari indeks; baris yang tampak seperti rahasia
-   tidak disimpan.
+1. **Every note is dated.** A claim about an event always carries the
+   date it happened, not the date it was written down. Dates are never
+   guessed from memory; they are checked against dated records.
+2. **There is a precedence order.** Sources are tiered:
+   CANONICAL (core user facts and rules) > DETAIL (topic notes) >
+   GOAL (running project notes) > PROJECT-DOC (project documents).
+   When sources conflict, the higher tier wins; within a tier, the
+   newest dated entry wins. Figures from different dates are never
+   blended into one.
+3. **Corrections are explicit, never silent overwrites.** A wrong note
+   is not deleted as if it never existed. The correction is a new dated
+   entry that names what it replaces, so the history stays traceable
+   like Git history.
+4. **The map is an index, not a substitute for sources.** The map shows
+   where the evidence lives (file and line). To act, edit, or claim a
+   result, open the original source.
+5. **An empty result is not proof of absence.** If the map finds
+   nothing, search the ordinary way before concluding.
+6. **Consistency beats saving.** Reading more for an accurate answer
+   beats saving context and remembering wrong.
+7. **Secrets never enter the map.** Credentials, tokens, and sensitive
+   personal data are excluded from the index; lines that look like
+   secrets are not stored.
 
-## Isi repo
+## Contents
 
-- `SPEC.md` — spesifikasi metode: struktur file, format catatan,
-  presedensi, aturan koreksi, dan siklus perawatan.
-- `map.py` — alat indeks lokal (Python murni, tanpa jaringan, tanpa
-  model): mengindeks file memori/proyek dan menjawab query dengan bukti
-  berlabel presedensi dan tanggal, plus peringatan konflik.
-- Tes ditulis sendiri per workspace: query emas untuk fakta yang harus selalu ketemu.
-- `templates/` — templat file memori kanonik, catatan topik, dan aturan
-  operasi untuk AI yang memakai metode ini.
+- `SPEC.md` — the method specification: file structure, note format,
+  precedence, correction rules, and the maintenance cycle.
+- `map.py` — a local indexer (pure Python, no network, no model): it
+  indexes memory/project files and answers queries with
+  precedence-labelled, dated evidence plus conflict warnings.
+- Tests are written per workspace: golden queries for facts that must
+  always be found.
+- `templates/` — templates for the canonical memory file, topic notes,
+  and operating rules for an AI using this method.
 
-## Pakai cepat
+## Quick start
 
 ```sh
-python3 map.py query "topik yang dicari"
+python3 map.py query "the topic you need"
 python3 map.py overview
 python3 map.py check
-# tulis tes query emasmu sendiri
+# write your own golden-query tests
 ```
 
-Query mengindeks ulang sumber yang berubah sebelum menjawab, jadi hasil
-tidak diam-diam basi.
+A query re-indexes changed sources before answering, so results never
+go silently stale.
 
-## Lisensi
+## License
 
-Bebas dipakai, diubah, dan dibagikan. Atribusi dihargai, tidak diwajibkan.
+Free to use, modify, and share. Attribution appreciated, not required.
